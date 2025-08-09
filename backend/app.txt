@@ -1,0 +1,45 @@
+from flask import Flask, request, jsonify
+from flask_cors import CORS
+from scam_detector import predict_scam
+
+app = Flask(__name__)
+CORS(app)
+
+@app.route("/predict", methods=["POST"])
+def predict():
+    data = request.get_json()
+    if not data or "text" not in data:
+        return jsonify({"error": "Missing job text"}), 400
+
+    text = data["text"]
+    label, confidence, keywords = predict_scam(text)
+
+    return jsonify({
+        "label": label,
+        "confidence": confidence,
+        "keywords": keywords
+    })
+
+if __name__ == "__main__":
+    app.run(debug=True)
+
+🧪 1. ✅ Legit Job Descriptions (Should return not_scam)
+🔹 Example 1:
+We are hiring a full-time Backend Developer with experience in Node.js and MongoDB. Salary: ₹10–15 LPA. Location: Bangalore (Hybrid). Apply via our official careers page.
+
+🔹 Example 2:
+Looking for a skilled Data Analyst. Must have 2+ years of experience in SQL and Excel. Apply through [company-name].com/careers. No application fee required.
+
+🧪 2. ⚠️ Scammy Descriptions (Should return scam)
+🔹 Example 3:
+Congratulations! You are shortlisted. Please pay ₹500 as a registration fee to proceed. Contact us via WhatsApp or Telegram.
+
+🔹 Example 4:
+Urgent hiring! Limited slots. Submit your documents and pay ₹999 for offer letter generation. Job guaranteed!
+
+🔹 Example 5:
+Click here to get your dream job instantly. No interview required. Just fill the form and transfer ₹300 to confirm.
+
+🧪 3. 🚧 Borderline / Gray Zone (Test sensitivity)
+🔹 Example 6:
+Remote job opportunity with flexible hours. You will need to complete a short training and pay ₹100 for verification. Earnings up to ₹50,000/month.

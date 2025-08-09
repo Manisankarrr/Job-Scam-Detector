@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Job Scam Detector</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Job Scam Detector</h1>
+      <p>Paste job description to check legitimacy</p>
+    </header>
+
+    <main>
+      <div class="input-area">
+        <textarea id="jobText" placeholder="Paste job description here..."></textarea>
+        <button id="checkBtn">Check Job</button>
+      </div>
+
+      <div class="result-area hidden">
+        <div class="result-card">
+          <div id="resultIcon"></div>
+          <h2 id="resultText"></h2>
+          <p id="confidence"></p>
+          <div id="keywords"></div>
+          <div class="feedback-buttons">
+            <p>Was this prediction correct?</p>
+            <button id="feedbackYes" class="feedback yes">👍 Yes</button>
+            <button id="feedbackNo" class="feedback no">👎 No</button>
+            <p id="feedbackMessage" class="feedback-msg hidden"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="loader hidden" id="loader"></div>
+    </main>
+
+    <footer>
+      <p>Job Scam Detectorrr &copy; 2025</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

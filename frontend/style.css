@@ -1,0 +1,225 @@
+:root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --danger: #ef4444;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --dark: #0f172a;
+    --darker: #020617;
+    --light: #f1f5f9;
+    --gray: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, var(--darker), #1e293b);
+    color: var(--light);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+    line-height: 1.5;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+header {
+    text-align: center;
+    padding: 2rem 0;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    background: linear-gradient(90deg, var(--primary), var(--success));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+.input-area {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+textarea {
+    width: 100%;
+    min-height: 250px;
+    padding: 1.5rem;
+    background-color: rgba(15, 23, 42, 0.7);
+    border: 1px solid #334155;
+    border-radius: 0.75rem;
+    color: var(--light);
+    font-size: 1rem;
+    resize: vertical;
+    backdrop-filter: blur(10px);
+    transition: border-color 0.3s;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+button {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 0.75rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    align-self: flex-end;
+}
+
+button:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.result-area {
+    margin-top: 2rem;
+}
+
+.result-card {
+    background-color: rgba(15, 23, 42, 0.8);
+    border-radius: 1rem;
+    padding: 2rem;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+#resultIcon {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+}
+
+#resultText {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.legit {
+    color: var(--success);
+}
+
+.scam {
+    color: var(--warning);
+}
+
+#confidence {
+    font-size: 1.2rem;
+    color: var(--gray);
+    margin-bottom: 1.5rem;
+}
+
+#keywords {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+.keyword {
+    background-color: rgba(99, 102, 241, 0.2);
+    color: var(--primary);
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.9rem;
+}
+
+.loader {
+    margin: 2rem auto;
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba(255, 255, 255, 0.1);
+    border-top: 5px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    padding: 2rem 0;
+    color: var(--gray);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+        gap: 1.5rem;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    textarea {
+        min-height: 200px;
+    }
+}
+.feedback-buttons {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.feedback {
+    padding: 0.6rem 1.2rem;
+    margin: 0 0.5rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.feedback.yes {
+    background-color: var(--success);
+    color: #fff;
+}
+
+.feedback.no {
+    background-color: var(--danger);
+    color: #fff;
+}
+
+.feedback.yes:hover {
+    background-color: #059669;
+}
+
+.feedback.no:hover {
+    background-color: #dc2626;
+}
+
+.feedback-msg {
+    margin-top: 1rem;
+    color: var(--gray);
+    font-size: 0.95rem;
+}
